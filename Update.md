@@ -27,6 +27,17 @@ now go in a older build directory of the package you want to build.
 $ cd pyxis-1.4.0
 ```
 
+If there is no previous package in `/build` just download the tarbal into `/build`, extract and also checkout the corresponding debian packaging repo from https://github.com/radio-astro-debian/ in a `debian` subfolder inside the extracted archive.
+
+make sure there is a `debian/watch` file present. If it is not there, you should create one and add it to the debian package github repository. File should look like this (replace `ska-sa/pyxis` ofcourse):
+
+```
+version=3
+opts=filenamemangle=s/.+\/v?(\d\S*)\.tar\.gz/<project>-$1\.tar\.gz/ \
+  https://github.com/ska-sa/pyxis/tags .*/v?(\d\S*)\.tar\.gz
+```
+
+
 Download the latest tarball into the parent:
 ```
 $  uscan
