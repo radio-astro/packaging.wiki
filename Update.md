@@ -46,7 +46,7 @@ New Release will be 1.4.1-0ubuntu1.
 Unpacking the debian/ directory from version 1.4.0-1trusty worked fine.
 Remember: Your current directory is the OLD sourcearchive!
 Do a "cd ../pyxis-1.4.1" to see the new package
- 
+```
  
 enter the new build folder:
 ```
