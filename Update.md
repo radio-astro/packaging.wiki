@@ -33,7 +33,7 @@ make sure there is a `debian/watch` file present. If it is not there, you should
 
 ```
 version=3
-opts=filenamemangle=s/.+\/v?(\d\S*)\.tar\.gz/<project>-$1\.tar\.gz/ \
+opts=filenamemangle=s/.+\/v?(\d\S*)\.tar\.gz/pymoresane-$1\.tar\.gz/ \
   https://github.com/ska-sa/pyxis/tags .*/v?(\d\S*)\.tar\.gz
 ```
 
