@@ -21,20 +21,26 @@ $ id
 TODO
 ```
 
-now go in a older build directory of the package you want to build
+now go in a older build directory of the package you want to build.
 
+```
+$ cd pyxis-1.4.0
+```
 
-gijs@jake:~/build/pyxis-1.4.0
-λ  uscan
+Download the latest tarball into the parent:
+```
+$  uscan
 pyxis: Newer version (1.4.1) available on remote site:
   https://github.com/ska-sa/pyxis/archive/v1.4.1.tar.gz
   (local version is 1.4.0)
 pyxis: Successfully downloaded updated package <project>-1.4.1.tar.gz
     and symlinked pyxis_1.4.1.orig.tar.gz to it
+```
  
- 
-gijs@jake:~/build/pyxis-1.4.0
-λ  uupdate ../pyxis_1.4.1.orig.tar.gz
+Extract the source tarball and copy the debian meta files to the extracted source folder:
+
+```
+$  uupdate ../pyxis_1.4.1.orig.tar.gz
 New Release will be 1.4.1-0ubuntu1.
 -- Untarring the new sourcecode archive ../pyxis_1.4.1.orig.tar.gz
 Unpacking the debian/ directory from version 1.4.0-1trusty worked fine.
@@ -42,17 +48,21 @@ Remember: Your current directory is the OLD sourcearchive!
 Do a "cd ../pyxis-1.4.1" to see the new package
  
  
-gijs@jake:~/build/pyxis-1.4.0
-λ  cd ../pyxis-1.4.1
- 
- 
-gijs@jake:~/build/pyxis-1.4.1
-λ  vi debian/changelog
- 
+enter the new build folder:
+```
+$  cd ../pyxis-1.4.1
+```
+
 !!! make sure version and distro are correct, should be pyxis (1.4.1-1trusty) trusty; in this case.
- 
-gijs@jake:~/build/pyxis-1.4.1
-λ  debuild -S -sa
+
+```
+$  vi debian/changelog
+```
+
+now build the bad boy:
+
+```
+$  debuild -S -sa
  dpkg-buildpackage -rfakeroot -d -us -uc -S -sa
 dpkg-buildpackage: source package pyxis
 dpkg-buildpackage: source version 1.4.1-1trusty
@@ -102,11 +112,12 @@ Now signing changes and any dsc files...
  signfile pyxis_1.4.1-1trusty_source.changes Gijs Molenaar (launchpad ppa build key) <gijs@pythonic.nl>
  
 Successfully signed dsc and changes files
+```
  
- 
- 
-gijs@jake:~/build/pyxis-1.4.1
-λ  dput ppa:radio-astro/main ../pyxis_1.4.1-1trusty_source.changes
+Upload the package to the PPA:
+
+```
+$  dput ppa:radio-astro/main ../pyxis_1.4.1-1trusty_source.changes
 Checking signature on .changes
 gpg: Signature made Mon Mar  2 11:31:43 2015 SAST using RSA key ID E91888D2
 gpg: Good signature from "Gijs Molenaar (launchpad ppa build key) <gijs@pythonic.nl>"
@@ -130,5 +141,4 @@ Uploading to ppa (via ftp to ppa.launchpad.net):
   Uploading pyxis_1.4.1-1trusty.debian.tar.gz: done.
   Uploading pyxis_1.4.1-1trusty_source.changes: done.
 Successfully uploaded packages.
-gijs@jake:~/build/pyxis-1.4.1
-λ
+```
