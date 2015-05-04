@@ -1,6 +1,6 @@
 When a package contains a watch file you can almost automate the packaging process. Below is a step by step list of commands and output to update the package. In this example we will make a new package for the already released pyxis (1.4.1).
 
-First make a new release for your software package on github. Follow the [[Release Procedure]].
+First make a new release for your software package on github. Follow the [[Release producedure]].
 
 We do the building of packages on jake:
 
